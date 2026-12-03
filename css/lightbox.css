@@ -1,9 +1,12 @@
-/* Lightweight full-screen modal lightbox */
-.jpcc-lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:opacity .18s ease}
+/* Floating modal lightbox. The backdrop is a light dim + blur rather than an
+   opaque black scrim, so the page stays visible and recognizable behind the
+   floating card instead of the modal taking over the whole screen. */
+.jpcc-lightbox-overlay{position:fixed;inset:0;background:rgba(20,20,20,0.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;box-sizing:border-box;z-index:9999;opacity:0;pointer-events:none;transition:opacity .18s ease}
 .jpcc-lightbox-overlay.jpcc-open{opacity:1;pointer-events:auto}
-.jpcc-lightbox-content{max-width:95vw;max-height:95vh}
-.jpcc-lightbox-content img{width:auto;max-width:100%;height:auto;max-height:100%;display:block;border-radius:3px}
-.jpcc-lightbox-close{position:absolute;top:18px;right:18px;color:#fff;background:rgba(0,0,0,.4);border:0;padding:.5rem .7rem;font-size:1.1rem;border-radius:4px;cursor:pointer}
-.jpcc-lightbox-caption{color:#fff;margin-top:.5rem;text-align:center;font-size:.95rem;opacity:.95}
+.jpcc-lightbox-content{max-width:92vw;max-height:92vh;background:#fff;padding:1rem 1rem 0.75rem;border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center}
+.jpcc-lightbox-content img{width:auto;max-width:100%;height:auto;max-height:80vh;display:block;border-radius:6px}
+.jpcc-lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;background:#b3261e;border:2px solid #fff;font-size:1.3rem;font-weight:700;line-height:1;border-radius:50%;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.jpcc-lightbox-close:hover,.jpcc-lightbox-close:focus-visible{background:#8f1e18}
+.jpcc-lightbox-caption{box-sizing:border-box;color:#333;margin-top:.6rem;text-align:center;font-size:.95rem;opacity:.9}
 .jpcc-lightbox-img{cursor:zoom-in}
-@media (max-width:480px){.jpcc-lightbox-close{top:8px;right:8px;padding:.4rem .5rem}}
+@media (max-width:480px){.jpcc-lightbox-close{top:8px;right:8px;width:36px;height:36px;font-size:1.1rem}}

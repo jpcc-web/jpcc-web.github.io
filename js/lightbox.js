@@ -10,12 +10,23 @@
   var captionEl = overlay.querySelector('.jpcc-lightbox-caption');
   var closeBtn = overlay.querySelector('.jpcc-lightbox-close');
 
+  // Caption wraps to the image's own rendered width rather than its natural
+  // one-line width, so the card hugs the image's shape instead of the
+  // caption stretching it into a wide rectangle. Measured after the image
+  // loads since its rendered width depends on the image's own aspect ratio
+  // and the viewport, not anything CSS alone can express.
+  function syncCaptionWidth(){
+    if (imgEl.clientWidth) captionEl.style.width = imgEl.clientWidth + 'px';
+  }
+
   function open(src, alt, caption){
+    captionEl.style.width = '';
     imgEl.src = src;
     imgEl.alt = alt || '';
     captionEl.textContent = caption || '';
     overlay.classList.add('jpcc-open');
     document.body.style.overflow = 'hidden';
+    if (imgEl.complete) { syncCaptionWidth(); } else { imgEl.onload = syncCaptionWidth; }
   }
   function close(){
     overlay.classList.remove('jpcc-open');
@@ -23,6 +34,10 @@
     // release image
     setTimeout(function(){ imgEl.src = ''; captionEl.textContent = ''; }, 220);
   }
+
+  window.addEventListener('resize', function(){
+    if (overlay.classList.contains('jpcc-open')) syncCaptionWidth();
+  });
 
   // click handlers
   overlay.addEventListener('click', function(e){
@@ -51,4 +66,16 @@
       t = t.parentNode;
     }
   });
+
+  // Elements marked data-lightbox-autoopen open immediately -- used for a
+  // page's lead announcement (e.g. an event flyer) rather than requiring a
+  // click. Script is `defer`red, so the DOM is already parsed by the time
+  // this runs.
+  var autoEl = document.querySelector('[data-lightbox][data-lightbox-autoopen]');
+  if (autoEl) {
+    var autoSrc = autoEl.getAttribute('data-lightbox-src') || (autoEl.querySelector && (autoEl.querySelector('img')||{}).src) || autoEl.href;
+    var autoAlt = autoEl.getAttribute('data-lightbox-alt') || (autoEl.querySelector && (autoEl.querySelector('img')||{}).alt) || '';
+    var autoCap = autoEl.getAttribute('data-lightbox-caption') || autoAlt || '';
+    open(autoSrc, autoAlt, autoCap);
+  }
 })();
